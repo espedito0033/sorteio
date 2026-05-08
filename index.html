@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Sorteio Dia das Mães - CEI Maria Alzeni</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5a6b8 0%, #f8c9d4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -12px rgba(233, 30, 99, 0.25);
+            max-width: 550px;
+            width: 100%;
+            padding: 24px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(233, 30, 99, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        /* Logo em PNG */
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+            background: white;
+            padding: 5px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .sub {
+            color: #e91e63;
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-bottom: 2px solid #f8bbd0;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #880e4f;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        label i {
+            margin-right: 8px;
+            color: #e91e63;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border: 2px solid #f8bbd0;
+            border-radius: 16px;
+            outline: none;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: 'Inter', monospace;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input:focus {
+            border-color: #e91e63;
+            box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+            transform: scale(1.01);
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            margin: 6px 4px;
+            transition: all 0.3s ease;
+            width: calc(50% - 8px);
+            box-shadow: 0 4px 12px 0 rgba(233, 30, 99, 0.3);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button i {
+            margin-right: 6px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px 0 rgba(233, 30, 99, 0.4);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:disabled {
+            background: #f48fb1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+            box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .reset-btn:hover {
+            background: linear-gradient(135deg, #f06292 0%, #e91e63 100%);
+        }
+
+        .result-area {
+            margin-top: 24px;
+            padding: 18px;
+            background: #fce4ec;
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(233, 30, 99, 0.1);
+        }
+
+        .result-area strong {
+            color: #880e4f;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .result-area strong i {
+            margin-right: 6px;
+            color: #e91e63;
+        }
+
+        .numero-sorteado-grande {
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            padding: 20px;
+            margin: 12px 0;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.1s ease;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 16px rgba(233, 30, 99, 0.3);
+            letter-spacing: 2px;
+            word-break: break-word;
+        }
+
+        .animacao {
+            animation: pulse 0.08s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .lista-numeros {
+            max-height: 160px;
+            overflow-y: auto;
+            margin-top: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 18px;
+            border: 1px solid #f8bbd0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .numero-item {
+            background: #fce4ec;
+            display: inline-block;
+            padding: 6px 14px;
+            margin: 4px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #c2185b;
+            border: 1px solid #f8bbd0;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            font-family: monospace;
+        }
+
+        .numero-item:active {
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+            color: white;
+            transform: scale(0.95);
+        }
+
+        .mensagem {
+            margin-top: 16px;
+            font-weight: 500;
+            color: #880e4f;
+            padding: 10px;
+            background: #fce4ec;
+            border-radius: 14px;
+            font-size: 0.8rem;
+        }
+
+        .restantes {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: #880e4f;
+            background: white;
+            padding: 8px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .loading-text {
+            font-size: 0.75rem;
+            color: #e91e63;
+            margin-top: 6px;
+            font-weight: 600;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Scrollbar personalizada */
+        .lista-numeros::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        .lista-numeros::-webkit-scrollbar-track {
+            background: #fce4ec;
+            border-radius: 10px;
+        }
+
+        .lista-numeros::-webkit-scrollbar-thumb {
+            background: #e91e63;
+            border-radius: 10px;
+        }
+
+        /* Responsividade para Android e telas pequenas */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 16px;
+                border-radius: 24px;
+            }
+            
+            .logo-img {
+                width: 65px;
+                height: 65px;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+            }
+            
+            .sub {
+                font-size: 0.75rem;
+                margin-bottom: 20px;
+            }
+            
+            button {
+                padding: 10px 16px;
+                font-size: 0.85rem;
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .numero-sorteado-grande {
+                font-size: 2.5rem;
+                padding: 16px;
+                min-height: 100px;
+            }
+            
+            .result-area {
+                padding: 14px;
+                margin-top: 20px;
+            }
+            
+            .numero-item {
+                padding: 5px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .mensagem {
+                font-size: 0.75rem;
+                padding: 8px;
+            }
+            
+            .restantes {
+                font-size: 0.7rem;
+                padding: 6px;
+            }
+        }
+
+        /* Para telas muito pequenas */
+        @media (max-width: 380px) {
+            .container {
+                padding: 16px 12px;
+            }
+            
+            .logo-img {
+                width: 55px;
+                height: 55px;
+            }
+            
+            h1 {
+                font-size: 1.1rem;
+            }
+            
+            .numero-sorteado-grande {
+                font-size: 2rem;
+                padding: 12px;
+            }
+        }
+
+        /* Para tablets */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .container {
+                max-width: 600px;
+                padding: 35px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .numero-sorteado-grande {
+                font-size: 4rem;
+            }
+        }
+
+        /* Orientação landscape */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 12px;
+            }
+            
+            .container {
+                padding: 16px;
+            }
+            
+            .lista-numeros {
+                max-height: 100px;
+            }
+            
+            .numero-sorteado-grande {
+                padding: 10px;
+                min-height: 80px;
+                font-size: 2rem;
+            }
+        }
+
+        /* Mensagem de erro se a logo não carregar */
+        .logo-img {
+            background-color: #fce4ec;
+        }
+        
+        .logo-img::before {
+            content: "Logo";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: #e91e63;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- LOGO DA CRECHE - ARQUIVO logo.png -->
+    <div class="logo-container">
+        <img src="logo.png" alt="Logo CEI Maria Alzeni" class="logo-img" onerror="this.style.backgroundColor='#fce4ec'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'48\' fill=\'%23fce4ec\' stroke=\'%23e91e63\' stroke-width=\'2\'/%3E%3Ctext x=\'50\' y=\'55\' text-anchor=\'middle\' font-size=\'14\' fill=\'%23e91e63\' font-weight=\'bold\'%3ELOGO%3C/text%3E%3C/svg%3E';">
+    </div>
+    
+    <h1>Sorteio Dia das Mães</h1>
+    <div class="sub">CEI MARIA ALZENI</div>
+
+    <div class="input-group">
+        <label><i class="fas fa-chart-line"></i> Número máximo (de 1 até N)</label>
+        <input type="number" id="maxNum" placeholder="Ex: 30" min="1" value="30">
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+        <button id="sortearBtn"><i class="fas fa-shuffle"></i> SORTEAR</button>
+        <button id="resetBtn" class="reset-btn"><i class="fas fa-rotate-left"></i> LIMPAR</button>
+    </div>
+
+    <div class="result-area">
+        <strong><i class="fas fa-star"></i> ÚLTIMO NÚMERO SORTEADO</strong>
+        <div id="ultimoSorteado" class="numero-sorteado-grande">---</div>
+        <div id="animacaoTexto" class="loading-text"></div>
+
+        <strong><i class="fas fa-list"></i> NÚMEROS JÁ SORTEADOS</strong>
+        <div id="listaSorteados" class="lista-numeros">
+            Nenhum número sorteado ainda.
+        </div>
+        <div id="restantes" class="restantes"></div>
+    </div>
+
+    <div id="mensagem" class="mensagem"></div>
+</div>
+
+<script>
+    // Variáveis globais
+    let numerosSorteados = [];
+    let animacaoInterval = null;
+    let estaSortendo = false;
+
+    // Elementos DOM
+    const maxNumInput = document.getElementById('maxNum');
+    const btnSortear = document.getElementById('sortearBtn');
+    const btnReset = document.getElementById('resetBtn');
+    const ultimoSorteadoDiv = document.getElementById('ultimoSorteado');
+    const listaSorteadosDiv = document.getElementById('listaSorteados');
+    const mensagemDiv = document.getElementById('mensagem');
+    const restantesDiv = document.getElementById('restantes');
+    const animacaoTextoDiv = document.getElementById('animacaoTexto');
+
+    // Função para atualizar a exibição
+    function atualizarDisplay() {
+        let maximo = parseInt(maxNumInput.value);
+        
+        if (numerosSorteados.length === 0) {
+            if (!estaSortendo) {
+                ultimoSorteadoDiv.innerText = '---';
+            }
+            listaSorteadosDiv.innerHTML = '<i class="fas fa-inbox"></i> Nenhum número sorteado ainda';
+        } else {
+            if (!estaSortendo) {
+                ultimoSorteadoDiv.innerText = numerosSorteados[numerosSorteados.length - 1];
+            }
+            
+            let html = '';
+            for (let i = 0; i < numerosSorteados.length; i++) {
+                html += `<span class="numero-item">${numerosSorteados[i]}</span>`;
+            }
+            listaSorteadosDiv.innerHTML = html;
+        }
+        
+        if (!isNaN(maximo) && maximo > 0) {
+            let faltam = maximo - numerosSorteados.length;
+            if (faltam > 0) {
+                restantesDiv.innerHTML = `<i class="fas fa-hourglass-half"></i> Restam ${faltam} número(s) para sortear (de 1 a ${maximo})`;
+            } else if (faltam === 0 && numerosSorteados.length > 0) {
+                restantesDiv.innerHTML = `<i class="fas fa-trophy"></i> Todos os ${maximo} números foram sorteados!`;
+            } else {
+                restantesDiv.innerHTML = `<i class="fas fa-dice-d6"></i> Total de ${maximo} número(s) disponíveis`;
+            }
+        }
+    }
+
+    // Função para iniciar animação
+    function iniciarAnimacao(maximo) {
+        animacaoInterval = setInterval(() => {
+            let numeroAnimacao = Math.floor(Math.random() * maximo) + 1;
+            ultimoSorteadoDiv.innerText = numeroAnimacao;
+            ultimoSorteadoDiv.classList.add('animacao');
+        }, 50);
+    }
+
+    // Função para parar animação
+    function pararAnimacao(numeroFinal) {
+        if (animacaoInterval) {
+            clearInterval(animacaoInterval);
+            animacaoInterval = null;
+        }
+        ultimoSorteadoDiv.classList.remove('animacao');
+        ultimoSorteadoDiv.innerText = numeroFinal;
+        animacaoTextoDiv.innerHTML = '';
+    }
+
+    // Função para sortear número único (não repete)
+    function sortearNumeroUnico(maximo) {
+        if (numerosSorteados.length >= maximo) {
+            return null;
+        }
+
+        let numerosDisponiveis = [];
+        for (let i = 1; i <= maximo; i++) {
+            if (!numerosSorteados.includes(i)) {
+                numerosDisponiveis.push(i);
+            }
+        }
+        
+        if (numerosDisponiveis.length === 0) {
+            return null;
+        }
+        
+        let indiceSorteado = Math.floor(Math.random() * numerosDisponiveis.length);
+        let numeroSorteado = numerosDisponiveis[indiceSorteado];
+        
+        return numeroSorteado;
+    }
+
+    // Função principal de sorteio
+    async function realizarSorteio() {
+        if (estaSortendo) {
+            return;
+        }
+
+        mensagemDiv.innerHTML = '';
+        let maximo = parseInt(maxNumInput.value);
+
+        if (isNaN(maximo) || maximo < 1) {
+            mensagemDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Digite um número máximo válido (mínimo 1)';
+            return;
+        }
+
+        if (numerosSorteados.length >= maximo) {
+            mensagemDiv.innerHTML = `<i class="fas fa-check-circle"></i> Todos os números de 1 a ${maximo} já foram sorteados! Clique em LIMPAR para recomeçar.`;
+            return;
+        }
+
+        estaSortendo = true;
+        btnSortear.disabled = true;
+        btnReset.disabled = true;
+        maxNumInput.disabled = true;
+        
+        animacaoTextoDiv.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> SORTEANDO...';
+        
+        iniciarAnimacao(maximo);
+        
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        let novoNumero = sortearNumeroUnico(maximo);
+        
+        pararAnimacao(novoNumero !== null ? novoNumero : '---');
+        
+        if (novoNumero !== null) {
+            numerosSorteados.push(novoNumero);
+            mensagemDiv.innerHTML = `<i class="fas fa-tada"></i> NÚMERO SORTEADO: ${novoNumero}! PARABÉNS! <i class="fas fa-tada"></i>`;
+            
+            ultimoSorteadoDiv.style.background = "linear-gradient(135deg, #4caf50 0%, #2e7d32 100%)";
+            setTimeout(() => {
+                ultimoSorteadoDiv.style.background = "linear-gradient(135deg, #e91e63 0%, #c2185b 100%)";
+            }, 500);
+        } else {
+            mensagemDiv.innerHTML = '<i class="fas fa-info-circle"></i> Não há mais números disponíveis para sortear.';
+        }
+
+        estaSortendo = false;
+        btnSortear.disabled = false;
+        btnReset.disabled = false;
+        maxNumInput.disabled = false;
+        
+        atualizarDisplay();
+
+        if (numerosSorteados.length >= maximo) {
+            mensagemDiv.innerHTML = `<i class="fas fa-crown"></i> SORTEIO FINALIZADO! Todos os números de 1 até ${maximo} foram sorteados. Parabéns às vencedoras! <i class="fas fa-crown"></i>`;
+        }
+    }
+
+    // Resetar sorteio
+    function resetarSorteio() {
+        if (estaSortendo) return;
+        
+        numerosSorteados = [];
+        atualizarDisplay();
+        mensagemDiv.innerHTML = '<i class="fas fa-sync-alt"></i> Sorteio reiniciado! Agora você pode sortear novamente sem repetição.';
+        ultimoSorteadoDiv.innerText = '---';
+        ultimoSorteadoDiv.style.background = "linear-gradient(135deg, #e91e63 0%, #c2185b 100%)";
+        animacaoTextoDiv.innerHTML = '';
+    }
+
+    // Event listeners
+    btnSortear.addEventListener('click', realizarSorteio);
+    btnReset.addEventListener('click', resetarSorteio);
+
+    maxNumInput.addEventListener('change', function() {
+        if (estaSortendo) return;
+        
+        let maximo = parseInt(maxNumInput.value);
+        if (numerosSorteados.length > 0) {
+            let algumInvalido = numerosSorteados.some(num => num > maximo);
+            if (algumInvalido) {
+                resetarSorteio();
+                mensagemDiv.innerHTML = '<i class="fas fa-info-circle"></i> Número máximo alterado. Sorteio reiniciado.';
+            } else {
+                atualizarDisplay();
+            }
+        } else {
+            atualizarDisplay();
+        }
+    });
+    
+    // Inicializar
+    atualizarDisplay();
+</script>
+</body>
+</html>
